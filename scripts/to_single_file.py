@@ -76,6 +76,11 @@ def main() -> None:
     main_path.write_text(render_original_main(args.title, args.version), encoding="utf-8")
     print(f"restored: {main_path}")
 
+    init_file = app_dir / "__init__.py"
+    if init_file.exists():
+        init_file.unlink()
+        print(f"removed: {init_file}")
+
     for layer_name in ("api", "service"):
         layer_dir = app_dir / layer_name
         if not layer_dir.exists():
@@ -94,4 +99,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
